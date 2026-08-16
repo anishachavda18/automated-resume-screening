@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Requirements</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 600px;
+            margin: 70px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 150px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #1f3c88;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Job Requirements</h1>
+
+    <form action="/job" method="POST">
+
+        <label>Job Title</label>
+
+        <input
+            type="text"
+            name="job_title"
+            placeholder="Example: Python Developer"
+            required
+        >
+
+        <label>Required Skills</label>
+
+        <textarea
+            name="required_skills"
+            placeholder="Example: Python, Flask, SQL, MySQL, Pandas"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Continue to Resume Upload
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

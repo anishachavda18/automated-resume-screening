@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Screening History</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .navbar {
+            background: #1f3c88;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f3c88;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        th {
+            background: #1f3c88;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .score {
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Resume Screening
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">New Screening</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/history">Screening History</a>
+
+    </div>
+
+</nav>
+
+
+<div class="container">
+
+    <h1>Screening History</h1>
+
+
+    {% if results %}
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Resume</th>
+
+            <th>Job</th>
+
+            <th>Matched Skills</th>
+
+            <th>Missing Skills</th>
+
+            <th>Match %</th>
+
+            <th>Date</th>
+
+        </tr>
+
+
+        {% for result in results %}
+
+        <tr>
+
+            <td>{{ result.id }}</td>
+
+            <td>{{ result.file_name }}</td>
+
+            <td>{{ result.job_title }}</td>
+
+            <td>{{ result.matched_skills or "None" }}</td>
+
+            <td>{{ result.missing_skills or "None" }}</td>
+
+            <td class="score">
+                {{ result.match_percentage }}%
+            </td>
+
+            <td>{{ result.screened_at }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    {% else %}
+
+    <p style="text-align:center;">
+        No screening history available.
+    </p>
+
+    {% endif %}
+
+</div>
+
+
+</body>
+</html>

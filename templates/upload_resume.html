@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automated Resume Screening</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 500px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #1f3c88;
+        }
+
+        button {
+            background: #1f3c88;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Automated Resume Screening</h1>
+
+    <p>Upload your Resume</p>
+
+    <form action="/upload" method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="resume"
+               accept=".pdf"
+               required>
+
+        <br><br>
+
+        <button type="submit">
+            Upload Resume
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
